@@ -1,0 +1,19 @@
+/* Show the moon in light mode (tap to go dark) and the sun in dark mode */
+
+.moon,
+.sun {
+  display: grid;
+  place-items: center;
+}
+
+.sun {
+  display: none;
+}
+
+:global([data-mode="dark"]) .moon {
+  display: none;
+}
+
+:global([data-mode="dark"]) .sun {
+  display: grid;
+}

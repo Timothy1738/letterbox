@@ -1,0 +1,62 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  transition: opacity 0.6s;
+}
+
+/* :global(.seen) means "the plain class seen", not a renamed module class */
+:global(.seen) .splash {
+  display: none;
+}
+
+.out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mark {
+  width: min(230px, 56vw);
+  margin: 0 auto;
+  animation: glide 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.name {
+  font: 700 clamp(46px, 9vw, 68px) / 1 var(--font-display);
+  color: var(--ink);
+  margin-top: 10px;
+  animation: rise 0.8s 0.55s ease both;
+}
+
+.tagline {
+  font: 500 clamp(20px, 3.4vw, 26px) var(--font-display);
+  color: var(--gold-ink);
+  margin-top: 10px;
+  animation: rise 0.8s 0.95s ease both;
+}
+
+.rule {
+  width: 56px;
+  height: 1px;
+  background: var(--gold);
+  margin: 16px auto 0;
+  animation: rise 0.8s 1.2s ease both;
+}
+
+@keyframes glide {
+  from {
+    opacity: 0;
+    transform: translate(-70px, 26px) rotate(-8deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

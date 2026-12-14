@@ -1,150 +1,271 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
+/* Styles used only by the home page (app/page.tsx).
+   In the page they are used as styles.hero, styles.heroGrid and so on. */
 
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+/* ---------- Hero ---------- */
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 5vw, 72px);
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
 }
 
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+.hero h1 {
+  font-size: clamp(46px, 6.6vw, 80px);
+  margin-bottom: 22px;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
+.lead {
   font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
+  color: var(--mut);
+  max-width: 32em;
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
+.cta {
   display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 28px 0;
 }
 
-.ctas a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
-}
-
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px auto;
   gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 8px;
+  border-radius: 16px;
+  max-width: 580px;
+  box-shadow: 0 12px 30px -18px var(--shadow);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.search input,
+.search select {
+  border-color: transparent;
+  background: var(--bg);
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+/* The window picture. :global() reaches the plain class names inside HeroScene. */
+.heroPicture :global(.scene) {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 24px 30px var(--shadow));
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+.heroPicture :global(.dove-float) {
+  animation: float 6s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+@keyframes float {
+  50% {
+    transform: translate(6px, -8px);
   }
 }
 
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
+/* On phones: headline, then picture, then text, buttons and search */
+@media (max-width: 860px) {
+  .heroGrid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .heroText {
+    display: contents;
+  }
+  .hero h1 {
+    order: 1;
+    margin-bottom: 12px;
+  }
+  .heroPicture {
+    order: 2;
+    margin-bottom: 18px;
+  }
+  .heroPicture :global(.scene) {
+    max-width: min(300px, 70vw);
+  }
+  .lead {
+    order: 3;
+  }
+  .cta {
+    order: 4;
+    margin: 18px 0;
+  }
+  .search {
+    order: 5;
+    grid-template-columns: 1fr 1fr;
+  }
+  .search button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Feelings ---------- */
+.feelings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.feeling {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 150px;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  text-decoration: none;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.feeling:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.feeling b {
+  font: 600 25px/1.05 var(--font-display);
+}
+
+.feelingIcon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--gold) 20%, transparent);
+  color: var(--gold-ink);
+}
+
+/* ---------- Articles ---------- */
+.articles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+/* ---------- Verse ---------- */
+.verse {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+}
+
+.verseMark {
+  width: clamp(120px, 16vw, 190px);
+}
+
+.verse blockquote {
+  margin: 0;
+  font: 500 clamp(28px, 3.6vw, 42px) / 1.2 var(--font-display);
+  max-width: 24em;
+}
+
+.verse cite {
+  display: block;
+  font: 500 15px var(--font-ui);
+  font-style: normal;
+  color: var(--gold-ink);
+  margin-top: 14px;
+}
+
+/* ---------- Two columns (about, contact) ---------- */
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .two,
+  .verse {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Plan ---------- */
+.plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.ticks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ticks li {
+  display: flex;
+  gap: 10px;
+}
+
+.ticks svg {
+  color: var(--gold-ink);
+}
+
+.price {
+  font: 600 clamp(52px, 7vw, 76px) / 1 var(--font-display);
+  color: var(--gold-ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .plan {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Testimonials ---------- */
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.quote {
+  padding: 24px;
+  margin: 0;
+}
+
+.quote p {
+  font: 500 21px/1.35 var(--font-display);
+  margin-top: 12px;
+}
+
+/* ---------- Contact details ---------- */
+.info {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.info > * {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
+}
+
+.infoIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--gold);
+  flex: none;
 }
