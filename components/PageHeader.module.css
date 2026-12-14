@@ -1,0 +1,32 @@
+.header h1 {
+  max-width: 14em;
+}
+
+.lead {
+  font-size: 18px;
+  color: var(--mut);
+  max-width: 40em;
+  margin: 18px 0 0;
+}
+
+.withPicture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+}
+
+.picture {
+  width: clamp(160px, 22vw, 300px);
+}
+
+@media (max-width: 700px) {
+  .withPicture {
+    grid-template-columns: 1fr;
+  }
+  .picture {
+    width: min(220px, 60vw);
+    justify-self: center;
+    order: -1; /* picture above the title on phones */
+  }
+}

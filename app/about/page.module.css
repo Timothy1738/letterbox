@@ -1,0 +1,36 @@
+.author {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.values > * {
+  padding: 24px;
+}
+
+.values h3 {
+  margin-bottom: 8px;
+}
+
+.values p {
+  margin: 0;
+}
+
+.valueIcon {
+  display: block;
+  color: var(--gold-ink);
+  margin-bottom: 14px;
+}
+
+@media (max-width: 760px) {
+  .author {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,22 @@
+.info {
+  display: grid;
+  gap: 14px;
+}
+
+.info > * {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--gold);
+  flex: none;
+}

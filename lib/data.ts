@@ -39,7 +39,7 @@ export type Book = {
 export const SITE = {
   name: "Letterbox",
   tagline: "Finding God in the mess",
-  author: "Apok Immaculate", // sample name: replace with your sister's
+  author: "Grace Nalwoga", // sample name: replace with your sister's
   priceUsd: 3.99,
   localPrice: "UGX 15,000 a month by MTN or Airtel Mobile Money",
   email: "hello@letterboxstories.com",
